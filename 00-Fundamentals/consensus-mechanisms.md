@@ -598,3 +598,522 @@ results = network.simulate_blocks(1000)
 print("Blocks produced in 1000 rounds:")
 for validator, blocks in results.items():
     stake_pct = (network.validators[validator] / network.total_stake) * 100
+    actual_pct = (blocks / 1000) * 100
+    print(f"{validator}: {blocks} blocks ({actual_pct:.1f}%) - Expected: {stake_pct:.1f}%")
+
+# Expected output:
+# Alice: ~286 blocks (28.6%) - Expected: 28.6%
+# Bob: ~571 blocks (57.1%) - Expected: 57.1%  
+# Carol: ~143 blocks (14.3%) - Expected: 14.3%
+```
+
+## Quiz: Test Your Consensus Knowledge 🧠
+
+### Question 1: Security Trade-offs
+You're designing a blockchain for a supply chain with these requirements:
+- Must handle 10,000 TPS
+- Participants are known companies
+- Transactions must be final within 1 second
+- Energy efficiency is crucial
+
+Which consensus mechanism would you choose and why?
+
+<details>
+<summary>Click for answer</summary>
+
+**Answer: Proof of Authority (PoA) or pBFT**
+
+**Reasoning:**
+- **High TPS requirement** eliminates PoW and basic PoS
+- **Known participants** allows for permissioned consensus
+- **1-second finality** requires immediate finality (rules out probabilistic consensus)
+- **Energy efficiency** favors non-mining approaches
+
+**Best choice: pBFT** for immediate finality with fault tolerance, or **PoA** for maximum simplicity and speed.
+</details>
+
+### Question 2: Attack Economics
+Bitcoin's network hash rate is 400 EH/s (exahashes per second). If ASIC miners cost $10,000 each and produce 100 TH/s, roughly how much would a 51% attack cost in hardware alone?
+
+<details>
+<summary>Click for answer</summary>
+
+**Answer: Approximately $20.4 billion**
+
+**Calculation:**
+- Total network: 400 EH/s = 400,000,000 TH/s
+- For 51% control: Need 204,000,000 TH/s
+- ASICs needed: 204,000,000 ÷ 100 = 2,040,000 machines
+- Hardware cost: 2,040,000 × $10,000 = $20.4 billion
+
+**Plus ongoing electricity costs of ~$25 million per day!**
+</details>
+
+### Question 3: Mechanism Selection
+Match each use case with the most appropriate consensus mechanism:
+
+1. Global permissionless currency
+2. Enterprise supply chain tracking
+3. High-frequency trading blockchain
+4. Environmental-friendly smart contracts
+5. Gaming blockchain with micro-transactions
+
+**Mechanisms:** PoW, PoS, DPoS, PoA, PoH
+
+<details>
+<summary>Click for answers</summary>
+
+1. **Global permissionless currency** → **PoW** (Maximum security and decentralization)
+2. **Enterprise supply chain** → **PoA** (Known participants, regulatory compliance)
+3. **High-frequency trading** → **PoH** (Maximum speed and throughput)
+4. **Environmental-friendly smart contracts** → **PoS** (Low energy, good decentralization)
+5. **Gaming blockchain** → **DPoS** (Fast, cheap transactions for micro-payments)
+</details>
+
+## Advanced Topics: Consensus Innovation 🚀
+
+### Avalanche Consensus
+A new family of consensus protocols that combines the best of classical and Nakamoto consensus:
+
+```
+Properties:
+✅ Sub-second finality
+✅ High throughput
+✅ Robust to network partitions
+✅ Leaderless (no single point of failure)
+
+How it works:
+1. Nodes repeatedly sample random subsets of validators
+2. If majority agrees, confidence increases
+3. Once confidence threshold reached, transaction accepted
+4. Avalanche effect: Agreement spreads rapidly through network
+```
+
+### Ethereum 2.0's Gasper
+Combines two algorithms for optimal security and liveness:
+
+```
+Casper FFG (Finality):
+- Provides economic finality
+- Slashing for contradictory votes
+- Byzantine fault tolerance
+
+LMD GHOST (Fork Choice):  
+- Latest Message Driven Greedy Heaviest Observed SubTree
+- Chooses correct chain during network splits
+- Weight-based rather than length-based
+```
+
+### Tendermint BFT
+Powers the Cosmos ecosystem with instant finality:
+
+```
+Features:
+- 1-3 second block times
+- Immediate transaction finality  
+- Up to 1/3 Byzantine fault tolerance
+- Application-agnostic (any app can use it)
+
+Process:
+Round 1: Propose → Prevote → Precommit → Commit
+Round 2: (Repeat if no agreement in Round 1)
+```
+
+## Economics of Consensus 💰
+
+### Validator Rewards and Incentives
+
+#### Bitcoin (PoW) Mining Economics
+```
+Block Reward: 6.25 BTC (~$150,000 at $24k/BTC)
+Transaction Fees: ~1-5 BTC per block
+Total Revenue: ~$175,000 per block
+Mining Cost: ~$50,000 per block (electricity + hardware)
+Profit Margin: ~$125,000 per block
+Time to Mine: ~10 minutes
+```
+
+#### Ethereum 2.0 (PoS) Staking Economics
+```
+Annual Yield: ~4-6% on staked ETH
+Minimum Stake: 32 ETH (~$50,000 at $1,500/ETH)
+Annual Reward: ~1.6-2.4 ETH
+Penalties: Small for being offline, large for malicious behavior
+Lock-up Period: Indefinite (until withdrawals enabled)
+```
+
+### Game Theory and Incentive Alignment
+
+**Nash Equilibrium in PoW:**
+- If others mine honestly → Best to mine honestly (earn rewards)
+- If others attack → Attack likely fails, you lose money
+- **Result:** Honest mining is the dominant strategy
+
+**Nash Equilibrium in PoS:**
+- If others stake honestly → Best to stake honestly (earn rewards)
+- If others attack → Your stake gets slashed, you lose money
+- **Result:** Honest staking is the dominant strategy
+
+### Economic Security Comparison
+
+```
+Bitcoin PoW Security Budget:
+~$15 billion per year (block rewards + fees)
+
+Ethereum PoS Security Budget:  
+~$2 billion per year (but slashing makes attacks very expensive)
+
+Traditional Banking Security:
+~$150 billion per year (cybersecurity, fraud prevention, insurance)
+```
+
+## Consensus in Different Network Types 🌐
+
+### Public Blockchains
+```
+Characteristics:
+- Open to anyone
+- Fully decentralized
+- High security requirements
+- Slower but more robust
+
+Suitable Consensus: PoW, PoS
+Examples: Bitcoin, Ethereum, Cardano
+```
+
+### Private Blockchains
+```
+Characteristics:
+- Restricted access
+- Known participants
+- Speed prioritized over decentralization
+- Trust assumptions possible
+
+Suitable Consensus: PoA, pBFT
+Examples: Enterprise solutions, internal company networks
+```
+
+### Consortium Blockchains
+```
+Characteristics:
+- Semi-decentralized
+- Controlled by group of organizations
+- Balance of speed and decentralization
+- Regulatory compliance important
+
+Suitable Consensus: DPoS, PoA, pBFT
+Examples: Banking consortiums, supply chain networks
+```
+
+### Hybrid Networks
+```
+Characteristics:
+- Public and private elements
+- Different consensus for different layers
+- Flexible governance
+- Complex but powerful
+
+Examples: Sidechains, Layer 2 solutions
+```
+
+## Troubleshooting Common Consensus Issues 🔧
+
+### Network Splits (Forks)
+
+**Problem:** Network temporarily splits into two chains
+```
+Original Chain: A → B → C
+Split occurs:   A → B → C → D1
+                      └─→ D2
+```
+
+**Resolution Strategies:**
+- **PoW:** Longest chain wins (most accumulated work)
+- **PoS:** Heaviest chain wins (most stake voting)
+- **PoA:** Pre-defined authority order resolves conflicts
+- **pBFT:** No splits possible (immediate finality)
+
+### Validator/Miner Centralization
+
+**Problem:** Too few entities control the network
+
+**Solutions:**
+- **Pool resistance:** Algorithms that discourage pooling
+- **Stake distribution:** Wide token distribution
+- **Geographic diversity:** Incentivize global participation
+- **Slashing:** Penalize coordinated bad behavior
+
+### Performance Bottlenecks
+
+**Common Issues:**
+- Network communication overhead
+- Signature verification time
+- Block propagation delays
+- Storage and bandwidth limits
+
+**Optimization Techniques:**
+- **Sharding:** Parallel processing
+- **BLS signatures:** Signature aggregation
+- **Optimistic processing:** Process before full verification
+- **Compression:** Reduce data transmission
+
+## Future Research Directions 🔬
+
+### Quantum-Safe Consensus
+Preparing for quantum computing threats:
+```
+Current Risk: Quantum computers could break:
+- ECDSA signatures (used in Bitcoin/Ethereum)
+- SHA-256 hash functions (less immediate risk)
+
+Solutions in Development:
+- Lattice-based cryptography
+- Hash-based signatures
+- Multivariate cryptography
+- Code-based cryptography
+```
+
+### Cross-Chain Consensus
+Enabling consensus across different blockchains:
+```
+Challenges:
+- Different consensus mechanisms
+- Different block times
+- Different security models
+- Different governance structures
+
+Solutions:
+- Bridge protocols
+- Atomic swaps
+- Inter-blockchain communication protocols
+- Relay chains (like Polkadot)
+```
+
+### AI-Assisted Consensus
+Machine learning optimization of consensus:
+```
+Applications:
+- Dynamic parameter adjustment
+- Malicious behavior detection
+- Network optimization
+- Predictive scaling
+
+Challenges:
+- Ensuring deterministic behavior
+- Avoiding centralized AI control
+- Maintaining transparency
+```
+
+## Hands-On Lab: Compare Consensus Performance 🔬
+
+Build a simple simulation to compare different consensus mechanisms:
+
+```python
+import time
+import random
+from typing import List, Dict
+
+class ConsensusSimulation:
+    def __init__(self, name: str, validators: List[str]):
+        self.name = name
+        self.validators = validators
+        self.blocks = []
+        
+    def simulate_block_creation(self) -> Dict:
+        """Override in subclasses"""
+        pass
+        
+    def run_simulation(self, num_blocks: int):
+        print(f"\n=== {self.name} Simulation ===")
+        start_time = time.time()
+        
+        for i in range(num_blocks):
+            block_info = self.simulate_block_creation()
+            block_info['block_number'] = i + 1
+            self.blocks.append(block_info)
+            
+        end_time = time.time()
+        total_time = end_time - start_time
+        
+        print(f"Created {num_blocks} blocks in {total_time:.2f} seconds")
+        print(f"Average block time: {total_time/num_blocks:.3f} seconds")
+        
+        return self.blocks
+
+class PoWSimulation(ConsensusSimulation):
+    def __init__(self, validators: List[str]):
+        super().__init__("Proof of Work", validators)
+        
+    def simulate_block_creation(self):
+        # Simulate mining difficulty (random work)
+        miner = random.choice(self.validators)
+        difficulty = random.randint(1000000, 5000000)  # Simulated hash attempts
+        
+        # Simulate actual "work" with a small delay
+        time.sleep(0.1)  # Simulated mining time
+        
+        return {
+            'validator': miner,
+            'consensus': 'PoW',
+            'difficulty': difficulty,
+            'energy_cost': difficulty * 0.001  # Simulated energy
+        }
+
+class PoSSimulation(ConsensusSimulation):
+    def __init__(self, validators: Dict[str, int]):  # validator -> stake amount
+        super().__init__("Proof of Stake", list(validators.keys()))
+        self.stakes = validators
+        self.total_stake = sum(validators.values())
+        
+    def simulate_block_creation(self):
+        # Stake-weighted selection
+        rand_point = random.randint(0, self.total_stake)
+        current_sum = 0
+        selected_validator = None
+        
+        for validator, stake in self.stakes.items():
+            current_sum += stake
+            if current_sum >= rand_point:
+                selected_validator = validator
+                break
+                
+        # Much faster than PoW
+        time.sleep(0.01)
+        
+        return {
+            'validator': selected_validator,
+            'consensus': 'PoS',
+            'stake_amount': self.stakes[selected_validator],
+            'energy_cost': 0.001  # Very low energy
+        }
+
+# Run the simulation
+if __name__ == "__main__":
+    # PoW simulation
+    pow_validators = ['Miner_A', 'Miner_B', 'Miner_C', 'Miner_D']
+    pow_sim = PoWSimulation(pow_validators)
+    pow_results = pow_sim.run_simulation(10)
+    
+    # PoS simulation
+    pos_validators = {
+        'Validator_A': 1000,
+        'Validator_B': 2000, 
+        'Validator_C': 1500,
+        'Validator_D': 500
+    }
+    pos_sim = PoSSimulation(pos_validators)
+    pos_results = pos_sim.run_simulation(10)
+    
+    # Compare energy consumption
+    pow_energy = sum(block['energy_cost'] for block in pow_results)
+    pos_energy = sum(block['energy_cost'] for block in pos_results)
+    
+    print(f"\n=== Energy Comparison ===")
+    print(f"PoW total energy: {pow_energy:.2f} units")
+    print(f"PoS total energy: {pos_energy:.2f} units") 
+    print(f"Energy savings: {((pow_energy - pos_energy) / pow_energy) * 100:.1f}%")
+```
+
+## Summary: Choosing Your Consensus Adventure 🎯
+
+### Decision Framework
+
+When choosing a consensus mechanism, consider:
+
+1. **Security Requirements**
+   - High value transactions → PoW or mature PoS
+   - Known participants → PoA or pBFT
+   - Maximum decentralization → PoW
+
+2. **Performance Needs**  
+   - High throughput → DPoS, PoA, or PoH
+   - Low latency → pBFT or PoA
+   - Energy efficiency → PoS, DPoS, or PoA
+
+3. **Network Type**
+   - Public/permissionless → PoW or PoS
+   - Private/permissioned → PoA or pBFT
+   - Consortium → DPoS or hybrid approaches
+
+4. **Governance Model**
+   - Democratic → DPoS
+   - Technocratic → PoS
+   - Corporate → PoA
+   - Algorithmic → PoW
+
+### The Future is Multi-Consensus 🌈
+
+Rather than one consensus mechanism ruling them all, the future likely involves:
+
+- **Layer-specific consensus:** Different mechanisms for different layers
+- **Interoperable networks:** Consensus bridges between chains
+- **Adaptive mechanisms:** Consensus that evolves based on network conditions
+- **Specialized solutions:** Task-specific consensus optimizations
+
+## Next Steps in Your Blockchain Journey 🚀
+
+Congratulations! You've completed the fundamentals of blockchain technology. You now understand:
+
+- ✅ What blockchain is and why it matters
+- ✅ How blockchain works technically
+- ✅ When to choose blockchain over traditional systems  
+- ✅ How different networks reach consensus
+
+**Ready for the next level?** Continue your journey with:
+
+➡️ [Cryptography Essentials](../01-cryptography/hashing-fundamentals.md) - Deep dive into the math that secures blockchain
+
+➡️ [Bitcoin Deep Dive](../02-bitcoin/bitcoin-basics.md) - Understand the first and most secure blockchain
+
+➡️ [Build Your First Blockchain](../08-projects/01-simple-blockchain/) - Code your own blockchain from scratch
+
+## Final Quiz: Mastery Check 🏆
+
+Test your complete understanding of blockchain fundamentals:
+
+1. **Scenario Design:** You're creating a blockchain for luxury goods authentication. Sketch out which consensus mechanism you'd use and why, considering the stakeholders involved (brands, retailers, consumers, regulators).
+
+2. **Attack Analysis:** Explain why a 51% attack on Bitcoin would likely fail economically, but the same attack on a small PoW coin might succeed.
+
+3. **Trade-off Evaluation:** Compare the trade-offs between Bitcoin's PoW and Ethereum's PoS in terms of:
+   - Decentralization
+   - Security  
+   - Environmental impact
+   - Transaction speed
+   - Economic model
+
+4. **Future Prediction:** How do you think consensus mechanisms will evolve in the next 5-10 years? Consider quantum computing, environmental concerns, and scalability needs.
+
+## Congratulations! 🎉
+
+You've successfully completed the **Blockchain Fundamentals** section! 
+
+**🎖️ Badge Earned: Blockchain Basics Master**
+
+You now have a solid foundation to explore more advanced topics like cryptography, specific blockchain platforms, and building decentralized applications.
+
+---
+
+**⏰ Estimated Reading Time**: 35-40 minutes  
+**🎖️ Badge Progress**: Blockchain Basics (100% Complete!) 
+
+**Next Adventure Awaits:** Ready to dive into the cryptographic principles that make blockchain possible? Head to the [Cryptography Fundamentals](../01-cryptography/hashing-fundamentals.md) section!
+
+## Additional Resources 📚
+
+### Academic Papers
+- [Bitcoin: A Peer-to-Peer Electronic Cash System](https://bitcoin.org/bitcoin.pdf) - Satoshi Nakamoto
+- [Casper the Friendly Finality Gadget](https://arxiv.org/abs/1710.09437) - Ethereum Foundation
+- [The Bitcoin Lightning Network](https://lightning.network/lightning-network-paper.pdf) - Joseph Poon & Thaddeus Dryja
+
+### Interactive Tools
+- [Blockchain Demo](https://andersbrownworth.com/blockchain/) - Visual blockchain and mining
+- [Ethereum 2.0 Consensus](https://ethereum.org/en/developers/docs/consensus-mechanisms/) - Official documentation
+- [Consensus Compare Tool](https://consensys.net/blog/blockchain-explained/) - Side-by-side comparisons
+
+### Videos & Courses
+- "Consensus Mechanisms Explained" - Andreas Antonopoulos
+- "Proof of Stake vs Proof of Work" - Coin Bureau  
+- MIT OpenCourseWare: "Blockchain and Money" - Gary Gensler
+
+Happy learning, blockchain explorer! 🌟
