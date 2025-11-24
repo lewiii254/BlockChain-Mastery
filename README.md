@@ -460,6 +460,9 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - [Tools & Resources](resources/useful-tools.md) - Development tools
 - [Books & Courses](resources/recommended-books.md) - Extended learning
 - [Communities](resources/communities.md) - Join the conversation
+- [Roadmap](ROADMAP.md) - Project future plans and goals
+- [Changelog](CHANGELOG.md) - Version history and updates
+- [Contributors](CONTRIBUTORS.md) - Amazing people who help
 
 ## ❓ Frequently Asked Questions (FAQ)
 
