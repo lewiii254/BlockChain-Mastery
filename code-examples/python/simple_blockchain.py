@@ -341,6 +341,11 @@ def demo():
     
     # Try to tamper with the blockchain
     print("\n🔨 Attempting to tamper with block 1...")
+    print("⚠️  WARNING: This is for educational demonstration only!")
+    print("⚠️  In a real distributed network, this attack wouldn't work because:")
+    print("    - Other nodes would reject the tampered block")
+    print("    - The attacker would need to control 51%+ of the network")
+    print("    - All subsequent blocks would need to be recalculated")
     blockchain.chain[1].transactions[0]['amount'] = 999999
     print(f"❌ Blockchain valid after tampering: {blockchain.is_chain_valid()}")
     

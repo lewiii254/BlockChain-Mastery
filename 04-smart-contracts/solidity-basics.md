@@ -672,8 +672,13 @@ contract ModifierExample {
     }
     
     function doSomething() public whenNotPaused countCalls {
-        // Function logic here
+        // Example: Update some important state
+        // This function can only be called when contract is not paused
+        // and it will increment callCount automatically via the modifier
+        emit ActionPerformed(msg.sender, block.timestamp);
     }
+    
+    event ActionPerformed(address indexed user, uint256 timestamp);
     
     function deposit() public payable minimumAmount(1 ether) {
         // Requires at least 1 ether

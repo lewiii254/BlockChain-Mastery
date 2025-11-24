@@ -1,5 +1,7 @@
 # DeFi Overview 💰
 
+> **⚠️ IMPORTANT DISCLAIMER**: This content is for educational purposes only. DeFi involves significant financial risks including total loss of funds. Always do your own research, never invest more than you can afford to lose, and consider consulting with financial professionals. Not financial advice.
+
 ## Introduction
 
 Welcome to **Decentralized Finance (DeFi)** - the revolutionary movement to rebuild traditional financial services without banks or intermediaries! 🚀
