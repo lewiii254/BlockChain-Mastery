@@ -6,6 +6,27 @@ Now that you understand *what* blockchain is, let's dive into *how* it actually 
 
 ## The Anatomy of a Block
 
+```mermaid
+graph TD
+    A[📦 Block] --> B[📋 Header]
+    A --> C[💼 Transactions]
+    
+    B --> B1[🔗 Previous Hash]
+    B --> B2[⏰ Timestamp]
+    B --> B3[🌳 Merkle Root]
+    B --> B4[🎲 Nonce]
+    B --> B5[🎯 Difficulty]
+    
+    C --> C1[Tx1: Alice → Bob]
+    C --> C2[Tx2: Carol → Dave]
+    C --> C3[Tx3: Eve → Frank]
+    C --> C4[... more txs ...]
+    
+    style A fill:#e1f5ff
+    style B fill:#ffe1ff
+    style C fill:#e1ffe1
+```
+
 ### Block Structure 📦
 
 Every block in a blockchain contains several key components:
@@ -89,11 +110,32 @@ This proves:
 
 ### 3. Broadcasting to Network 📡
 
-The transaction is sent to the blockchain network:
+```mermaid
+graph LR
+    A[💻 Alice's Computer] --> B[🖥️ Node 1]
+    B --> C[🖥️ Node 2]
+    C --> D[🖥️ Node 3]
+    D --> E[🖥️ Node 4]
+    E --> F[... All Nodes]
+    
+    B --> V1{Validate}
+    C --> V2{Validate}
+    D --> V3{Validate}
+    E --> V4{Validate}
+    
+    V1 --> X1[✅ Valid]
+    V2 --> X2[✅ Valid]
+    V3 --> X3[✅ Valid]
+    V4 --> X4[✅ Valid]
+    
+    style A fill:#e1f5ff
+    style X1 fill:#e1ffe1
+    style X2 fill:#e1ffe1
+    style X3 fill:#e1ffe1
+    style X4 fill:#e1ffe1
+```
 
-```
-Alice's Computer → Node 1 → Node 2 → Node 3 → ... → All Nodes
-```
+The transaction is sent to the blockchain network and propagates through all nodes.
 
 Each node validates the transaction:
 - ✅ Does Alice have enough balance?
